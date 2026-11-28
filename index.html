@@ -49,6 +49,9 @@
   .hero.p-countdown, .hero.p-march, .hero.p-after { border-color: var(--c); }
   .watch { display: inline-block; padding: 2px 10px; border-radius: 999px; background: var(--c); color: #fff; font-weight: 700; font-size: .9rem; }
   pre { margin: 0; font-size: .85rem; white-space: pre-wrap; }
+  .help { margin-top: 12px; }
+  .help summary { cursor: pointer; font-weight: 600; color: var(--accent); }
+  .help img { display: block; width: 100%; max-width: 320px; height: auto; margin: 8px auto 0; border-radius: 8px; border: 1px solid var(--line); }
 </style>
 </head>
 <body>
@@ -79,6 +82,12 @@
         </select>
       </div>
     </div>
+    <details class="help">
+      <summary>Where do I find my walk time?</summary>
+      <p class="small">On the Deploy screen for your march to the target, the timer next to the Deploy button is your walk time to that target. In this example it's 00:01:13, so enter 73.</p>
+      <img src="walk-time.jpg" width="600" height="1067" loading="lazy"
+           alt="Kingshot Deploy screen. The timer beside the Deploy button, 00:01:13, is the walk time to the target. The UTC game clock shows under the hero row.">
+    </details>
   </div>
 
   <div id="o-card" class="card hero">
