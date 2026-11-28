@@ -9,7 +9,8 @@ hit you want to land. The page tells you when to send.
 
 Live at **https://somebodyelsegaming.github.io/ks-garrison-timing/**
 
-One file, `index.html`, with no build step, no backend and no outside links.
+`index.html` plus `walk-time.jpg` (the "where do I find my walk time" screenshot),
+with no build step, no backend and no outside links.
 Opening it straight from disk works.
 
 ## The math
