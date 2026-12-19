@@ -8,11 +8,13 @@
   :root {
     --bg: #f6f7f9; --card: #ffffff; --text: #1b1f24; --muted: #5b6470;
     --line: #d9dde3; --accent: #2563eb; --accent-soft: #e8efff; --warn: #b45309;
+    --red-rgb: 220 38 38; --blue-rgb: 37 99 235;
   }
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
       --bg: #111418; --card: #1a1f25; --text: #e6e9ed; --muted: #9aa4b0;
       --line: #2c333c; --accent: #6b9bff; --accent-soft: #1c2a45; --warn: #f0a646;
+      --red-rgb: 248 113 113; --blue-rgb: 107 155 255;
     }
   }
   * { box-sizing: border-box; }
@@ -53,9 +55,10 @@
   .modes { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 0 0 16px; border: 0; padding: 0; }
   .modes label { margin: 0; cursor: pointer; }
   .modes input { position: absolute; opacity: 0; width: 1px; height: 1px; }
-  .modes span { display: block; height: 100%; padding: 10px 8px; text-align: center; border: 2px solid var(--line); border-radius: 8px; background: var(--card); color: var(--muted); }
-  .modes input:checked + span { border-color: var(--accent); background: var(--accent-soft); color: var(--text); }
-  .modes input:focus-visible + span { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .modes span { display: block; height: 100%; padding: 10px 8px; text-align: center; border: 2px solid rgb(var(--m) / .3); border-radius: 8px; background: rgb(var(--m) / .05); color: var(--muted); }
+  .m-enemy { --m: var(--red-rgb); } .m-ours { --m: var(--blue-rgb); }
+  .modes input:checked + span { border-color: rgb(var(--m)); background: rgb(var(--m) / .22); color: var(--text); }
+  .modes input:focus-visible + span { outline: 2px solid rgb(var(--m)); outline-offset: 2px; }
   label.title { font-size: 1rem; }
   .hint { margin: -2px 0 6px; }
   [hidden] { display: none !important; }
@@ -70,8 +73,8 @@
   <p class="sub">When to send your march (reinforcement or solo) so it lands right before or right after a rally hits.<br>Built by <a href="https://somebodyelsegaming.github.io/">Somebody Else, the gnome you know</a>.</p>
 
   <fieldset class="modes" aria-label="Which rally are you timing?">
-    <label><input type="radio" name="mode" value="enemy" checked><span>Enemy rally is coming</span></label>
-    <label><input type="radio" name="mode" value="ours"><span>Our rally is landing</span></label>
+    <label class="m-enemy"><input type="radio" name="mode" value="enemy" checked><span>Enemy rally is coming</span></label>
+    <label class="m-ours"><input type="radio" name="mode" value="ours"><span>Our rally is landing</span></label>
   </fieldset>
 
   <div class="card">
